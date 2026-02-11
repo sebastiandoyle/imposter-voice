@@ -1,0 +1,52 @@
+name: ImposterVoiceDemo
+options:
+  bundleIdPrefix: com.sebastiandoyle
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  AgoraRtcEngine:
+    url: https://github.com/AgoraIO/AgoraRtcEngine_iOS
+    from: "4.0.0"
+targets:
+  ImposterVoiceDemo:
+    type: application
+    platform: iOS
+    sources:
+      - path: .
+        excludes:
+          - project.yml
+          - "*.xcodeproj"
+          - build
+          - fastlane
+          - "*.json"
+          - "*.plist"
+    resources:
+      - path: Assets.xcassets
+    dependencies:
+      - package: AgoraRtcEngine
+        product: RtcBasic
+    info:
+      path: Info.plist
+      properties:
+        NSMicrophoneUsageDescription: "This app uses the microphone to animate your character's face while speaking and for multiplayer voice chat"
+        NSPhotoLibraryAddUsageDescription: "Save your video to share on social media"
+        UILaunchScreen: {}
+        UIBackgroundModes:
+          - audio
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sebastiandoyle.impostervoicedemo
+        PRODUCT_NAME: ImposterVoiceDemo
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        DEVELOPMENT_TEAM: 7277AB8379
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SUPPORTED_DESTINATIONS: iPhone
